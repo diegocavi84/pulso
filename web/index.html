@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pulso: un resumen limpio de la actualidad internacional, política, deportes, economía, finanzas y noticias por país.">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta property="og:title" content="Pulso — La actualidad, sin ruido">
+  <meta property="og:description" content="Titulares de medios de referencia, ordenados por sección y por país. Sin ruido.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <title>Pulso — La actualidad, sin ruido</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Evita el destello de tema claro cuando el usuario prefiere el oscuro.
+    try {
+      const saved = localStorage.getItem("pulso-theme");
+      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-main">
+      <a class="brand" href="#top" aria-label="Pulso, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">Pulso</span>
+      </a>
+
+      <div class="header-status" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="header-date">Cargando fecha…</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span id="header-updated" class="is-loading">Actualizando…</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-button" id="search-open" type="button" aria-label="Buscar noticias" title="Buscar (Ctrl+K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        </button>
+        <button class="icon-button" id="refresh" type="button" aria-label="Actualizar noticias" title="Actualizar noticias">
+          <svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7.5 7.5 0 1 0-1.6 4.7"></path></svg>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.2 8.2 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Secciones del diario">
+      <div class="shell section-nav__inner">
+        <div class="section-nav__scroll" id="nav-links">
+          <a href="#portada" data-nav="portada" class="is-active">Portada</a>
+          <a href="#internacional" data-nav="internacional">Internacional</a>
+          <a href="#politica" data-nav="politica">Política</a>
+          <a href="#deportes" data-nav="deportes">Deportes</a>
+          <a href="#economia" data-nav="economia">Economía</a>
+          <a href="#finanzas" data-nav="finanzas">Finanzas</a>
+          <a href="#paises" data-nav="paises">Países</a>
+        </div>
+        <span class="nav-note">Resumen · 10 min</span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="market-bar" aria-label="Datos de mercados">
+      <div class="shell market-bar__inner">
+        <div class="market-bar__label">
+          <span class="market-bar__pulse" aria-hidden="true"></span>
+          Mercados
+        </div>
+        <div class="market-track" id="market-track" aria-live="polite">
+          <div class="market-skeleton"></div>
+          <div class="market-skeleton"></div>
+          <div class="market-skeleton"></div>
+          <div class="market-skeleton"></div>
+          <div class="market-skeleton"></div>
+        </div>
+        <div class="market-bar__time" id="market-time">Cargando…</div>
+      </div>
+    </section>
+
+    <section class="shell masthead" id="portada">
+      <div class="masthead__main">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span id="masthead-date">Hoy</span></p>
+        <h1>La actualidad,<br><em>sin ruido.</em></h1>
+      </div>
+      <div class="masthead__aside">
+        <p class="masthead__lede">Un resumen claro de lo que importa: mundo, política, deportes, economía, finanzas y la actualidad de 16 países.</p>
+        <div class="masthead__chips" aria-label="Características">
+          <span><strong>5</strong> secciones</span>
+          <span><strong>16</strong> países</span>
+          <span><strong>RSS</strong> + APIs</span>
+        </div>
+        <p class="masthead__note">Titulares de medios de referencia, enlazados a su fuente original.</p>
+      </div>
+    </section>
+
+    <div class="shell" id="sections-root"></div>
+
+    <noscript>
+      <div class="shell noscript-note">
+        <p><strong>Pulso necesita JavaScript.</strong> Actívalo para cargar los titulares y los datos de mercado. Los enlaces a las fuentes originales no dependen de este aviso.</p>
+      </div>
+    </noscript>
+
+    <section class="shell country-section" id="paises" aria-labelledby="paises-title">
+      <header class="section-head">
+        <div class="section-head__title">
+          <span class="section-index" aria-hidden="true">06</span>
+          <h2 id="paises-title">Por país</h2>
+          <span class="section-kicker">Ediciones</span>
+        </div>
+        <span class="section-count" id="country-count">Cargando…</span>
+      </header>
+      <div class="country-intro">
+        <p>Una mirada local a las noticias que marcan la conversación.</p>
+        <span class="country-intro__hint">Elige una edición</span>
+      </div>
+      <div class="country-pills" id="country-pills" role="group" aria-label="Elegir país"></div>
+      <div class="country-content" id="country-content" aria-live="polite">
+        <div class="country-list" aria-hidden="true">
+          <div class="country-row skeleton-row"></div>
+          <div class="country-row skeleton-row"></div>
+          <div class="country-row skeleton-row"></div>
+          <div class="country-row skeleton-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell source-strip" aria-label="Fuentes">
+      <div>
+        <p class="source-strip__label">Fuentes principales</p>
+        <p class="source-strip__sources">BBC Mundo · El País · France 24 · Expansión · Cinco Días · La Nación · Clarín · El Tiempo · El Universal · La Tercera · El Comercio · El Universo · TalCual · Diario Libre · Prensa Libre · Google News</p>
+      </div>
+      <p class="source-strip__note">Pulso no produce las noticias. Cada titular abre el artículo original de su medio.</p>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <span class="brand__mark brand__mark--small" aria-hidden="true">P</span>
+        <div>
+          <p class="footer-brand__name">Pulso</p>
+          <p class="footer-brand__tagline">La actualidad, sin ruido.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">Cómo funciona</p>
+        <p>Agregamos titulares de fuentes RSS públicas, los ordenamos por sección y por fecha. Sin cuentas, sin registro y sin muros de pago.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">Datos abiertos</p>
+        <p>Mercados: CNBC, Yahoo Finance, CoinGecko y ExchangeRate-API. Las cotizaciones pueden tener retraso. Este proyecto es un ejercicio editorial independiente.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">Hecho por</p>
+        <p>
+          <strong>Diego Castillo</strong> — Desarrollador web.<br>
+          <a href="https://github.com/diegocavi84" target="_blank" rel="noopener">GitHub</a>
+          · <a href="https://www.linkedin.com/in/diego-castillo84" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© <span id="footer-year">2026</span> Pulso · Hecho con ♥ por Diego Castillo</span>
+      <span>Python + Vanilla JS · Sin cookies ni rastreo</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog__top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+      <label class="sr-only" for="search-input" id="search-title">Buscar noticias</label>
+      <input id="search-input" type="search" placeholder="Buscar en las noticias…" autocomplete="off" spellcheck="false">
+      <button class="search-close" id="search-close" type="button" aria-label="Cerrar búsqueda">Esc</button>
+    </div>
+    <div class="search-dialog__meta" id="search-meta">Titulares cargados</div>
+    <div class="search-results" id="search-results"></div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
